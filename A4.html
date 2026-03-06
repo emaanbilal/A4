@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>Vis & Society Assignment 4</title>
+	<link rel="stylesheet" href="./report.css">
+</head>
+
+<body>
+	<header>
+		<h1>
+			<small>Assignment 4</small>
+			Persuasive or Deceptive Visualization?
+		</h1>
+
+		<p>
+			<strong>Emaan Bilal Khan</strong> — <em>emaan@mit.edu</em>
+		</p>
+	</header>
+
+	<main>
+    <p>
+        For this assignment, I chose to explore the topic of air quality, downloading the <a href="https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3">PM2.5 air pollution data</a> from the World Health Organization (WHO) Data Bank. Post extensive EDA, I narrowed focus on the US and decided to use visualizations to tell two different stories of the trajectory of US air quality over time.
+    </p>
+    <h2>Proposition: The United States has solved its air quality crisis.</h2>
+
+		<section>
+      <h3>FOR the Proposition</h3>
+
+      <figure>
+				<img src="for_viz.png" alt="Line chart showing US air quality falling below WHO guidelines compared to other nations">
+				<figcaption>
+					Mean annual PM2.5 concentrations in the United States declined from 14.1 µg/m³ in 1990 to 7.8 µg/m³ in 2020 — a 45% reduction over three decades. The US crossed below the WHO's established guideline of 10 µg/m³ after 2008 and has remained there since, becoming the only large economy shown to have done so. India and China remain at levels 4-6x higher than the US.
+				</figcaption>
+			</figure>
+
+			<p>
+				Design Decisions and Rationale:
+			</p>
+
+			<ul>
+				<li><strong>WHO Threshold Selection:</strong> I used the 2005 WHO guideline (10 µg/m³) rather than the the updated 2021 guideline of 5 µg/m³. While this is not technically false since the 2005 standard was the operative benchmark for the entire period shown and still remains widely cited, however, the choice is strategically convenient since the 10 µg/m³ mark allows the data to show a clear "win" where the US line crosses into a shaded green "safe zone" and stays there for over a decade. This green shaded region below the line and the subtle "Below WHO guideline" annotation reinforce this framing.</li>
+				<li><strong>Contextual Anchoring:</strong> I deliberately included India and China on a full y-axis (0-88) given their historically high pollution levels. These levels act as a visual anchor, drawing the reader's eye to India peaking near 79 and China hovering near 50. The US line (which never exceeds 15) appears low, stable, and well-managed by comparison. This visual contrast causes readers to intuitively compare the US not to the WHO threshold, but to the worst-case countries. The green line's descent toward the shaded safe zone looks even more impressive when surrounded by lines that never approach it.
+                </li>
+				<li><strong>Visual Hierarchy and Color Cues:</strong>  The US line is encoded in a saturated green at 3px width, heavier and more visually salient than any other line. Other high-income nations (Germany in blue, UK in orange) use dashed strokes at 2px. China and India use shorter dashes and muted browns and reds that keep them readable but not distracting. These choices are informed by the pre-attentive encoding principle we studied in class, hoping that line weight and color saturation guide the eye to the intended US trend. The choice of green is also intentional, given that green is often associated with health, safety, and environmental success, reinforcing an implicit success narrative before the reader consciously processes the data.
+				<li><strong>Assertive Framing:</strong> The title acts as a conclusion rather than just a label. By stating the US air quality has been under 10 µg/m³ for over a decade, I try to drive home a sense of permanence and achievement. A neutral title would read something like "PM2.5 Concentrations in the United States and Selected Economies, 1990–2020." The current charged title primes the reader's interpretation before they have examined the data, exploiting the primacy effect in cognition: what we read first shapes what we see.</li>
+			</ul>
+    </section>
+
+    <section>
+      <h3>AGAINST the Proposition</h3>
+
+      <figure>
+				<img src="against_viz.png" alt="Line chart focusing on US air quality failing to meet the updated 5 microgram WHO guideline">
+				<figcaption>
+          US PM2.5 concentrations have exceeded the WHO's current guideline of 5 µg/m³ in every single year on record, remaining in the danger zone. At the observed rate of decline (−0.21 µg/m³/year), the United States would not reach the safe threshold until approximately 2047 -- a full generation from now.
+
+				</figcaption>
+			</figure>
+
+			<p>
+				Design Decisions and Rationale:
+			</p>
+
+			<ul>
+				<li><strong>Updated Threshold Choice:</strong> I swapped the benchmark to the 2021 WHO guideline of 5 µg/m³, rather than the older 2005 standard of 10 µg/m³. This is the scientifically up-to-date choice since the WHO updated its guidelines in response to accumulating evidence that cardiovascular and respiratory harm begins at much lower concentrations than previously understood. This shift completely changes the narrative: instead of being in the "safe zone," the US is now shown as consistently failing to meet health standards (not even in its best year of 7.18 µg/m³ in 2019). The red gradient overlay covering the entire plot area above the guideline makes this condition viscerally apparent — the US is permanently in the danger zone. A reader unfamiliar with the guideline update would have no way to know this threshold was recently revised, making the deception subtle enough to be effective.
+                </li>
+				<li><strong>Axis Truncation:</strong> I capped the y-axis at 17 µg/m³ and removed international competitors, focusing entirely on the range occupied by the US data. Without the context of more polluted countries (India up to 79 and China up to 58), the US progress looks like a slow decline, distorting perceived rates of change. The same data point (7.8 µg/m³ in 2020) looks nearly halfway up the chart at this scale, sustaining a sense of crisis, while on the full 0–88 axis it would sit in the bottom tenth of the plot. This scale makes the remaining gap to the 5 µg/m³ goal look much larger and more urgent.</li>
+				<li><strong>Trend Projection:</strong> Rather than ending the chart at 2020 (the last data point), I extend a linear trendline to approximately 2048, which is the estimated year at which the US would reach 5 µg/m³ at the observed rate of −0.21 µg/m³/year. This moves the focus away from past improvements and toward a future of long-term inadequacy. It visualizes the idea that the problem is far from solved, requiring another full generation to fix.</li>
+				<li><strong>Context Removal:</strong> Unlike the FOR visualization, which surrounded the US with India and China for favorable comparison, this chart shows only the United States. The only reference point left is the strict WHO guideline, forcing the reader to judge the US on its own failure to meet the target rather than its relative success compared to others.</li>
+
+			</ul>
+    </section>
+
+    <section>
+      <h2>Final Reflection</h2>
+
+      <p>Working through these two versions of the same data really highlighted how much narrative power resides in simple design choices. I didn't have to lie or change a single data point to tell two opposite stories - in fact, no data point was altered, no axis was mislabeled and no trend was fabricated The persuasion was instead operationalized through framing, emphasis and selective inclusion. The most impactful move was simply choosing which version of the WHO guidelines to display: 10 µg/m³ (the 2005 standard) or 5 µg/m³ (the 2021 update), which essentially dictates whether the US looks like a leader or a laggard -- a pivot no reader would have easily guessed.</p>
+
+      <p>I was also surprised by how effectively structural choices do persuasive work without altering the data. Truncating the axis in the "Against" chart made thirty years of real progress look like a flat, stalled line. It is technically accurate because the numbers are correct, but this truncation renders the takeaway emotionally misleading. This taught me that the conventional markers of trustworthiness in data visualization, be it accurate labels, cited sources, real data, are necessary but not always enough to guarantee impartiality and honesty in visualization.</p>
+
+      <p>Ultimately, this showed me that "honest" visualization isn't just about using the right numbers; it's about the context you choose to include or leave out. Whether it's the semantic weight of using the color green or the decision to project a trendline into the future, The boundary between "communicating effectively" and "manipulating perception" turns out to be a matter of degree and intent rather than a clear formal rule. This experience has made me more attentive to a set of questions I will now bring to any visualization I encounter: What threshold or benchmark was chosen, and what would it look like with a different one? What is the y-axis range, and does it include or exclude meaningful context? What comparators were included or left out, and why? What does the title assert that the chart itself only implies? These questions are reminders of the quiet places where the rhetorical power of visualization accumulates, often hidden in plain sight.</p>
+
+    </section>
+	</main>
+</body>
+</html>
